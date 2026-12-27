@@ -1,31 +1,29 @@
 # Heng (Kyo) Xu · Graduate AI Engineer, Sydney
 
-I build Python and Rust tooling around language models: agent workflows, retrieval, model evaluation and serving, observability, and the guardrails that keep AI coding agents inside the rules they were given.
+I build developer tools for AI coding agents in Rust and deploy language models through Python APIs.
 
 ## Selected work
 
-### EntryPlug: governance and observability for AI coding agents
-**Public · Rust** · [github.com/Blacksun10282022/entryplug](https://github.com/Blacksun10282022/entryplug)
+### [EntryPlug](https://github.com/Blacksun10282022/entryplug) · Shared project history for AI coding agents
 
-A single-binary Rust CLI and read-only MCP server (3.15 MiB, zero runtime dependencies) that lets AI coding agents (Claude Code, Codex and Antigravity) work from one person's written rules and notes, while keeping them from editing protected files or running outbound writes unasked.
+I built a Rust CLI that lets Claude Code, Codex and Antigravity trace project decisions back to the original notes and conversations. Its MCP server exposes three read-only tools (`search`, `catchup`, `memory`).
 
-- **Protected files & outbound gates enforced in code, not prompts:** a unified `PreToolUse` worktree lock, Claude Code deny rules, and a Git `pre-commit` hook enforce write boundaries (`git push`, `gh`, HTTP POST, mail and publish tools blocked), verified live across Claude Code, Codex and Antigravity.
-- **Read-only MCP retrieval:** dependency-free SQLite FTS5 search (Chinese and English) with **0.98 Recall@10** on a public 50-case gold set, backed by **25/25** Rust integration and ratchet tests (`cargo test --offline`).
-- **Agent observability:** rotating local session telemetry and `plug review --otel` (OpenTelemetry OTLP/JSON export) tracking policy block rates, search latency (<10ms median overhead), and citation grounding across 3 AI clients.
+- **Handoffs** · In a local test, each agent retrieved the expected answer and source ID from both other agents after the conversations synced (**6/6 handoffs**).
+- **Retrieval** · Achieved **0.98 Recall@10** with SQLite FTS5 on a public benchmark of 50 synthetic queries in Chinese and English.
+- **Governance and observability** · Added Git and client hooks to protect files and block recognised outbound commands such as `git push`. Exposed policy and search metrics via OpenTelemetry.
 
-### AI-Powered PII Detection and Redaction Service: USYD capstone (High Distinction)
-**Public portfolio edition · Python** · [github.com/Blacksun10282022/AI-Powered-PII-Detection-and-Redaction-Service](https://github.com/Blacksun10282022/AI-Powered-PII-Detection-and-Redaction-Service)
+[Windows validation](https://github.com/Blacksun10282022/entryplug/blob/main/STATUS.md#local-validation-on-windows) · **256 Rust tests passed**. Two additional symlink scenarios passed separately with the required permissions.
 
-An 8-person, client-delivered project; I led backend and deployment.
+### [AI-Powered PII Detection and Redaction Service](https://github.com/Blacksun10282022/AI-Powered-PII-Detection-and-Redaction-Service)
 
-- FastAPI service for text, DOCX, PDF and images (PaddleOCR), with versioned masking policies and structured entity spans.
-- Fine-tuned LoRA student model served via vLLM on the client's Linux GPU server: **F1 0.9775** against the teacher's **0.9505** on a 14,000-row holdout, halving inference latency and cutting over-redaction 7x.
-- Docker and GitHub Actions CI; client deployment validated on an on-prem Linux GPU server (DGX Spark) with OpenAPI contract and operations handover.
+I led backend development and deployment for an eight-person University of Sydney capstone team (High Distinction). We delivered a FastAPI service that detects and masks personal information in text, DOCX, PDFs and images.
 
-### Luna: local desktop AI companion
-[github.com/Blacksun10282022/Local-desktop-AI-companion-Luna](https://github.com/Blacksun10282022/Local-desktop-AI-companion-Luna)
+- Integrated PaddleOCR for scans, deployed Qwen via vLLM on the client's Linux GPU server (DGX Spark) and configured CI with Docker and GitHub Actions.
+- On the original [holdout of 14,000 synthetic texts](https://github.com/Blacksun10282022/AI-Powered-PII-Detection-and-Redaction-Service/blob/main/docs/results/holdout_full_json_object.md), our LoRA-tuned student scored **0.9775 exact-span F1** against the teacher's 0.9505. The student's mean latency was 49% lower and its weighted over-redaction cost was 86% lower. The teacher retained higher recall for high-risk entities.
 
-Electron + FastAPI desktop assistant with llama.cpp-served Qwen2 models, dual-model routing, local/cloud fallback, startup orchestration and health checks.
+### [Luna](https://github.com/Blacksun10282022/Local-desktop-AI-companion-Luna) · Local desktop AI companion
+
+Electron and FastAPI desktop assistant with Qwen2 models served by llama.cpp, dual-model routing, local/cloud fallback, startup orchestration and health checks.
 
 ## Stack
 
